@@ -1,6 +1,6 @@
 # Facial Biometric Cardless ATM - Java Spring Boot
 
-This is the Java/Spring Boot conversion of the uploaded Python Flask project.
+Java Spring Boot Project Features:
 
 Original Python project features:
 - Mobile-number lookup

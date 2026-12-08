@@ -1,0 +1,343 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* Page Background */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg, #020617, #0f172a, #164e63
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background: #020617;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #38bdf8;
+    border-bottom: 1px solid #334155;
+}
+
+/* Main Container */
+
+.container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Money Transfer Card */
+
+.transfer-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 0 35px
+        rgba(56, 189, 248, 0.2);
+}
+
+/* Transfer Icon */
+
+.transfer-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    background: #164e63;
+    color: #38bdf8;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* Sender Bank Details */
+
+.sender-bank {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.sender-bank p {
+    margin: 0 0 8px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.sender-bank h3 {
+    margin: 0;
+    color: #38bdf8;
+    font-size: 22px;
+}
+
+/* Form Labels */
+
+label {
+    display: block;
+    text-align: left;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Input Fields */
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 22px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px
+        rgba(56, 189, 248, 0.3);
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* Quick Amount Buttons */
+
+.quick-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+button {
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.quick-amounts button {
+    padding: 15px 5px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.quick-amounts button:hover {
+    background: #0369a1;
+    border-color: #38bdf8;
+    transform: translateY(-2px);
+}
+
+/* Transfer Money Button */
+
+.transfer-btn {
+    width: 100%;
+    padding: 16px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    font-size: 17px;
+}
+
+.transfer-btn:hover {
+    background: #0369a1;
+    box-shadow: 0 0 15px
+        rgba(56, 189, 248, 0.4);
+}
+
+/* Confirmation Dialog */
+
+#confirmDialog {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    background: #0f172a;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px
+        rgba(56, 189, 248, 0.3);
+}
+
+#confirmDialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+#confirmDialog h2 {
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+#confirmDialog p {
+    color: #94a3b8;
+    margin-bottom: 5px;
+}
+
+#confirmDialog h3 {
+    color: white;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+#confirmAmount {
+    color: #4ade80 !important;
+    font-size: 30px;
+}
+
+/* Confirm Transfer Button */
+
+.confirm-btn {
+    width: 100%;
+    padding: 14px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    margin-top: 10px;
+}
+
+.confirm-btn:hover {
+    background: #15803d;
+}
+
+/* Cancel Button */
+
+.cancel-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: #f87171;
+    border: 1px solid #f87171;
+    margin-top: 12px;
+}
+
+.cancel-btn:hover {
+    background: #450a0a;
+}
+
+/* Transfer Result */
+
+#result {
+    white-space: pre-line;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+.success {
+    color: #4ade80;
+}
+
+.error {
+    color: #f87171;
+}
+
+/* Back to Dashboard Button */
+
+.back-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+}
+
+.back-btn:hover {
+    background: #164e63;
+}
+
+/* Footer */
+
+.footer {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* Disabled Elements */
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 480px) {
+
+    .transfer-card {
+        padding: 22px;
+    }
+
+    .navbar {
+        font-size: 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .quick-amounts {
+        gap: 8px;
+    }
+
+    .quick-amounts button {
+        font-size: 13px;
+    }
+
+    #confirmDialog {
+        padding: 20px;
+    }
+}

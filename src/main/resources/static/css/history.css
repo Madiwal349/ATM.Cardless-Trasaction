@@ -1,0 +1,275 @@
+
+* {
+    box-sizing: border-box;
+}
+
+/* Page Background */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg, #020617, #0f172a, #164e63
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background: #020617;
+    padding: 22px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #38bdf8;
+    border-bottom: 1px solid #334155;
+}
+
+/* Main Container */
+
+.container {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* History Card */
+
+.history-card {
+    width: 100%;
+    max-width: 1100px;
+    padding: 35px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 0 35px
+        rgba(56, 189, 248, 0.2);
+}
+
+/* History Icon */
+
+.history-icon {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    background: #164e63;
+    color: #38bdf8;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+#bankName {
+    color: #38bdf8;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+/* Transaction Summary */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary-box {
+    padding: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.summary-box:hover {
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+}
+
+.summary-box p {
+    color: #94a3b8;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.summary-box h2 {
+    margin: 0;
+    font-size: 26px;
+}
+
+/* Transaction Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #164e63;
+}
+
+th {
+    padding: 18px 12px;
+    color: #38bdf8;
+    font-size: 15px;
+    text-align: center;
+}
+
+td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #334155;
+    color: #e2e8f0;
+    font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+    background: #1e293b;
+}
+
+tbody tr:hover {
+    background: #24364b;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Credited Amount */
+
+.credit {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* Debited Amount */
+
+.debit {
+    color: #f87171;
+    font-weight: bold;
+}
+
+/* Transaction Type Labels */
+
+.credit-badge {
+    display: inline-block;
+    background: #064e3b;
+    color: #4ade80;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.debit-badge {
+    display: inline-block;
+    background: #450a0a;
+    color: #f87171;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Status Message */
+
+#message {
+    color: #94a3b8;
+    font-size: 16px;
+    margin: 25px 0;
+}
+
+#message.error {
+    color: #f87171;
+}
+
+/* Back Button */
+
+.back-btn {
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    margin-top: 20px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #0369a1;
+    box-shadow: 0 0 15px
+        rgba(56, 189, 248, 0.4);
+}
+
+/* Footer */
+
+.footer {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .history-card {
+        padding: 20px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .navbar {
+        font-size: 22px;
+    }
+
+    .summary-box h2 {
+        font-size: 22px;
+    }
+
+    th, td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}

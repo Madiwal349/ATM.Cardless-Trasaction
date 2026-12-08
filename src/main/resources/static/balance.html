@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Balance Enquiry - Cardless ATM</title>
+
+    <link rel="stylesheet" href="/css/balance.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        CARDLESS ATM
+    </div>
+
+    <div class="container">
+
+        <div class="balance-card"
+             id="balanceCard" hidden>
+
+            <div class="success-icon">
+                &#10003;
+            </div>
+
+            <h1>Balance Enquiry</h1>
+
+            <p class="success-message">
+                PIN Verification Successful
+            </p>
+
+            <div class="balance-box">
+
+                <div class="bank-name"
+                     id="bankName">
+                </div>
+
+                <div class="label">
+                    Available Balance
+                </div>
+
+                <div class="amount"
+                     id="balanceAmount">
+                </div>
+
+                <div class="label">
+                    Account Balance
+                </div>
+
+            </div>
+
+            <button id="backButton">
+                &#8592; Back to ATM Dashboard
+            </button>
+
+            <p class="footer">
+                Thank you for using Cardless ATM
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="/js/balance.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>OTP Verification - SecureBank</title>
+
+    <link rel="stylesheet"
+          href="/css/pin-reset.css">
+
+</head>
+
+<body>
+
+<div class="pin-container">
+
+    <div class="pin-card" id="otpCard">
+
+        <div class="logo">🛡️</div>
+
+        <h1>OTP Verification</h1>
+
+        <p class="subtitle">
+
+            Enter the OTP sent to your registered email.
+
+        </p>
+
+        <form id="otpForm">
+
+            <label for="otp">
+
+                Enter 6-digit OTP
+
+            </label>
+
+            <input type="text"
+                   id="otp"
+                   class="otp-input"
+                   placeholder="000000"
+                   maxlength="6"
+                   minlength="6"
+                   pattern="[0-9]{6}"
+                   inputmode="numeric"
+                   autocomplete="one-time-code"
+                   required>
+
+            <p class="info">
+
+                OTP expires in 5 minutes.
+
+            </p>
+
+            <button type="submit" id="verifyButton">
+
+                Verify OTP &amp; Set PIN
+
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <a href="/set-pin.html" class="back-link">
+
+            Resend OTP
+
+        </a>
+
+        <a href="/atm.html" class="back-link">
+
+            ← Back to ATM Menu
+
+        </a>
+
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div class="pin-card success-card"
+         id="successCard"
+         hidden>
+
+        <div class="success-icon">✓</div>
+
+        <h1>PIN Set Successfully!</h1>
+
+        <p>
+
+            Your ATM PIN has been updated successfully.
+
+        </p>
+
+        <p class="info">
+
+            Please log in again and use your new ATM PIN.
+
+        </p>
+
+        <button onclick="goToLogin()">
+
+            Continue to ATM
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    if (!sessionStorage.getItem("mobile")) {
+
+        window.location.replace("/index.html");
+    }
+
+    document.getElementById("otpForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const otp =
+                document.getElementById("otp")
+                    .value.trim();
+
+            const message =
+                document.getElementById("message");
+
+            const button =
+                document.getElementById("verifyButton");
+
+            message.textContent = "";
+
+            if (!/^[0-9]{6}$/.test(otp)) {
+
+                message.textContent =
+                    "Enter a valid 6-digit OTP";
+
+                return;
+            }
+
+            button.disabled = true;
+
+            button.textContent = "Verifying...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/pin/verify-otp", {
+
+                        method: "POST",
+
+                        credentials: "same-origin",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        body: new URLSearchParams({
+
+                            otp: otp
+                        })
+                    });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+
+                    sessionStorage.clear();
+
+                    document.getElementById("otpCard")
+                        .hidden = true;
+
+                    document.getElementById("successCard")
+                        .hidden = false;
+
+                } else {
+
+                    message.textContent =
+                        data.message || "OTP verification failed";
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Unable to verify OTP";
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent =
+                    "Verify OTP & Set PIN";
+            }
+        });
+
+
+    function goToLogin() {
+
+        sessionStorage.clear();
+
+        window.location.replace("/index.html");
+    }
+
+</script>
+
+</body>
+
+</html>

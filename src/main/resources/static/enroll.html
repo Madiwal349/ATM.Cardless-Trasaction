@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureBank | Registration</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="brand">
+
+        <div class="brand-icon">◎</div>
+
+        <div>
+
+            <div class="brand-name">
+                SecureBank
+            </div>
+
+            <div class="brand-subtitle">
+                BIOMETRIC REGISTRATION
+            </div>
+
+        </div>
+
+    </div>
+
+    <h1>Register Your Face</h1>
+
+    <p class="subtitle">
+        Register your personal details for
+        biometric ATM access.
+    </p>
+
+    <label for="name">Full Name</label>
+
+    <input type="text"
+           id="name"
+           placeholder="Enter your full name">
+
+    <label for="mobile">Mobile Number</label>
+
+    <input type="tel"
+           id="mobile"
+           maxlength="10"
+           inputmode="numeric"
+           placeholder="Enter mobile number">
+
+    <label for="email">Email Address</label>
+
+    <input type="email"
+           id="email"
+           placeholder="Enter email address">
+
+    <button onclick="startEnrollmentCamera()">
+
+        Open Camera
+
+    </button>
+
+    <div id="cameraBox" class="hidden">
+
+        <div class="camera-frame">
+
+            <video id="video"
+                   autoplay
+                   playsinline
+                   muted>
+            </video>
+
+            <div class="scan-line"></div>
+
+        </div>
+
+        <p class="camera-status">
+
+            Look directly at the camera
+
+        </p>
+
+        <canvas id="canvas"></canvas>
+
+        <button onclick="registerFace()">
+
+            Capture &amp; Register
+
+        </button>
+
+    </div>
+
+    <p id="msg"></p>
+
+    <div class="link-area">
+
+        Already registered?
+
+        <a href="/index.html">Login here</a>
+
+    </div>
+
+    <div class="security-note">
+
+        Facial Biometric Enrollment
+
+    </div>
+
+    <div class="footer">
+
+        SecureBank © 2026
+
+    </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+
+<script>
+
+    async function startEnrollmentCamera() {
+
+        try {
+
+            await openCamera();
+
+            document.getElementById("cameraBox")
+                .classList.remove("hidden");
+
+        } catch (error) {
+
+            document.getElementById("msg")
+                .textContent = "Unable to open camera";
+
+        }
+    }
+
+    async function registerFace() {
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const mobile =
+            document.getElementById("mobile").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const msg =
+            document.getElementById("msg");
+
+        if (!name || !mobile || !email) {
+
+            msg.textContent = "Please enter all details";
+
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(mobile)) {
+
+            msg.textContent = "Enter a valid mobile number";
+
+            return;
+        }
+
+        if (!document.getElementById("email").checkValidity()) {
+
+            msg.textContent = "Enter a valid email address";
+
+            return;
+        }
+
+        await enroll();
+    }
+
+</script>
+
+</body>
+</html>

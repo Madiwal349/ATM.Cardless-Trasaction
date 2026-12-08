@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Set ATM PIN - SecureBank</title>
+
+    <link rel="stylesheet"
+          href="/css/pin-reset.css">
+
+</head>
+
+<body>
+
+<div class="pin-container">
+
+    <div class="pin-card">
+
+        <div class="logo">🔐</div>
+
+        <h1>Set ATM PIN</h1>
+
+        <p class="subtitle">
+            Create or reset your ATM PIN
+        </p>
+
+        <form id="pinForm">
+
+            <label for="bank">
+                Selected Bank
+            </label>
+
+            <input type="text"
+                   id="bank"
+                   readonly>
+
+            <label for="name">
+                Bank Account Holder Name
+            </label>
+
+            <input type="text"
+                   id="name"
+                   placeholder="Enter account holder name"
+                   required>
+
+            <label for="accountNumber">
+                Bank Account Number
+            </label>
+
+            <input type="text"
+                   id="accountNumber"
+                   placeholder="Enter bank account number"
+                   inputmode="numeric"
+                   required>
+
+            <label for="newPin">
+                New ATM PIN
+            </label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="newPin"
+                       placeholder="Enter new 4-digit PIN"
+                       maxlength="4"
+                       minlength="4"
+                       pattern="[0-9]{4}"
+                       inputmode="numeric"
+                       autocomplete="new-password"
+                       required>
+
+                <span class="toggle"
+                      onclick="togglePin('newPin', this)">
+                    Show
+                </span>
+
+            </div>
+
+            <label for="confirmPin">
+                Confirm New ATM PIN
+            </label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="confirmPin"
+                       placeholder="Confirm new PIN"
+                       maxlength="4"
+                       minlength="4"
+                       pattern="[0-9]{4}"
+                       inputmode="numeric"
+                       autocomplete="new-password"
+                       required>
+
+                <span class="toggle"
+                      onclick="togglePin('confirmPin', this)">
+                    Show
+                </span>
+
+            </div>
+
+            <button type="submit" id="sendButton">
+
+                Send OTP
+
+            </button>
+
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <p class="info">
+
+            OTP will be sent to your registered email.
+
+        </p>
+
+        <a href="/atm.html" class="back-link">
+
+            ← Back to ATM Menu
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    const selectedBank =
+        sessionStorage.getItem("pinResetBank");
+
+    const mobile =
+        sessionStorage.getItem("mobile");
+
+    if (!selectedBank || !mobile) {
+
+        window.location.replace("/atm.html");
+    }
+
+    document.getElementById("bank").value =
+        selectedBank || "";
+
+
+    function togglePin(id, element) {
+
+        const input = document.getElementById(id);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            element.textContent = "Hide";
+
+        } else {
+
+            input.type = "password";
+
+            element.textContent = "Show";
+        }
+    }
+
+
+    document.getElementById("pinForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name")
+                    .value.trim();
+
+            const accountNumber =
+                document.getElementById("accountNumber")
+                    .value.trim();
+
+            const newPin =
+                document.getElementById("newPin").value;
+
+            const confirmPin =
+                document.getElementById("confirmPin").value;
+
+            const message =
+                document.getElementById("message");
+
+            const button =
+                document.getElementById("sendButton");
+
+            message.textContent = "";
+
+            if (!/^[0-9]{4}$/.test(newPin)) {
+
+                message.textContent =
+                    "Enter a valid 4-digit PIN";
+
+                return;
+            }
+
+            if (newPin !== confirmPin) {
+
+                message.textContent =
+                    "New PIN and Confirm PIN do not match";
+
+                return;
+            }
+
+            button.disabled = true;
+
+            button.textContent = "Sending OTP...";
+
+            try {
+
+                const params = new URLSearchParams({
+
+                    name: name,
+
+                    accountNumber: accountNumber,
+
+                    bank: selectedBank,
+
+                    newPin: newPin,
+
+                    confirmPin: confirmPin
+                });
+
+                const response = await fetch(
+                    "/api/pin/send-otp", {
+
+                        method: "POST",
+
+                        credentials: "same-origin",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        body: params
+                    });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+
+                    document.getElementById("pinForm")
+                        .reset();
+
+                    window.location.replace(
+                        "/verify-otp.html");
+
+                } else {
+
+                    message.textContent =
+                        data.message || "Unable to send OTP";
+                }
+
+            } catch (error) {
+
+                message.textContent =
+                    "Unable to connect to server";
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent = "Send OTP";
+            }
+        });
+
+</script>
+
+</body>
+
+</html>

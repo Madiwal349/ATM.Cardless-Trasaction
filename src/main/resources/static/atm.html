@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SecureBank | ATM Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body class="atm-page">
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="brand-logo">◎</div>
+
+        <div>
+            <h2>SecureBank</h2>
+            <p>BIOMETRIC BANKING</p>
+        </div>
+
+    </div>
+
+    <div class="nav-right">
+
+        <span class="verified">
+            ✓ Face Login Completed
+        </span>
+
+        <button class="logout-button"
+                onclick="logoutAtm()">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+<main class="container">
+
+    <div class="welcome">
+
+        <h1>
+            Welcome,
+            <span class="highlight"
+                  id="customerName">
+                Customer
+            </span>
+        </h1>
+
+        <p>
+            Experience the next generation of
+            cardless banking.
+        </p>
+
+    </div>
+
+    <!-- BANK SELECTION -->
+
+    <section id="bankSelection" class="fade-in">
+
+        <h2 class="section-title">
+            Your Linked Bank Accounts
+        </h2>
+
+        <p class="section-description">
+            Select your preferred bank account.
+        </p>
+
+        <div id="bankList"></div>
+
+    </section>
+
+    <select id="bank" hidden>
+        <option value="">Select Bank</option>
+    </select>
+
+    <!-- ATM SERVICES -->
+
+    <section id="atmOptions" class="hidden fade-in">
+
+        <div class="dashboard-layout">
+
+            <aside class="account-panel">
+
+                <h3 class="section-title">
+                    Your Account
+                </h3>
+
+                <div class="virtual-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2 id="cardBankName">
+                                SecureBank
+                            </h2>
+
+                            <p class="card-subtitle">
+                                BIOMETRIC DEBIT
+                            </p>
+
+                        </div>
+
+                        <span>◉</span>
+
+                    </div>
+
+                    <div class="chip">▦</div>
+
+                    <div class="account-number"
+                         id="virtualCardNumber">
+
+                        •••• •••• •••• ••••
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <div>
+
+                            <small>ACCOUNT HOLDER</small>
+
+                            <strong id="cardHolder">
+                                CUSTOMER
+                            </strong>
+
+                        </div>
+
+                        <div class="card-circles">
+
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="primary-button"
+                        onclick="changeBank()">
+
+                    ↻ Change Bank Account
+
+                </button>
+
+                <div class="security-info">
+
+                    <h4>✓ Biometric Login</h4>
+
+                    <p>
+                        Facial authentication completed.
+                        ATM PIN is required for withdrawal.
+                    </p>
+
+                </div>
+
+            </aside>
+
+            <section class="services-panel">
+
+                <h2 class="section-title">
+                    ATM Services
+                </h2>
+
+                <p class="section-description">
+                    Choose your banking operation.
+                </p>
+
+                <div class="services-grid">
+
+                    <!-- SET PIN -->
+
+                    <button class="service-button"
+                            onclick="openSetPin()">
+
+                        <span class="service-icon">
+                            🔑
+                        </span>
+
+                        <span class="service-title">
+                            Set PIN
+                        </span>
+
+                        <span class="service-description">
+                            Create or reset ATM PIN
+                        </span>
+
+                    </button>
+
+                    <!-- WITHDRAW CASH -->
+
+                    <button class="service-button"
+                            onclick="withdraw()">
+
+                        <span class="service-icon">
+                            ▤
+                        </span>
+
+                        <span class="service-title">
+                            Withdraw Cash
+                        </span>
+
+                        <span class="service-description">
+                            ATM PIN verification
+                        </span>
+
+                    </button>
+
+                    <!-- BALANCE ENQUIRY -->
+
+                    <button class="service-button"
+                            onclick="balance()">
+
+                        <span class="service-icon">
+                            ₹
+                        </span>
+
+                        <span class="service-title">
+                            Balance Enquiry
+                        </span>
+
+                        <span class="service-description">
+                            View available funds
+                        </span>
+
+                    </button>
+
+                    <!-- MONEY TRANSFER -->
+
+                    <button class="service-button"
+                            onclick="transfer()">
+
+                        <span class="service-icon">
+                            ⇄
+                        </span>
+
+                        <span class="service-title">
+                            Money Transfer
+                        </span>
+
+                        <span class="service-description">
+                            Transfer funds
+                        </span>
+
+                    </button>
+
+                    <!-- TRANSACTION HISTORY -->
+
+                    <button class="service-button"
+                            onclick="transactionHistory()">
+
+                        <span class="service-icon">
+                            ◷
+                        </span>
+
+                        <span class="service-title">
+                            Transaction History
+                        </span>
+
+                        <span class="service-description">
+                            View previous transactions
+                        </span>
+
+                    </button>
+
+                    <!-- MINI STATEMENT -->
+
+                    <button class="service-button"
+                            onclick="miniStatement()">
+
+                        <span class="service-icon">
+                            ▧
+                        </span>
+
+                        <span class="service-title">
+                            Mini Statement
+                        </span>
+
+                        <span class="service-description">
+                            Last five transactions
+                        </span>
+
+                    </button>
+
+                    <!-- SWITCH ACCOUNT -->
+
+                    <button class="service-button"
+                            onclick="changeBank()">
+
+                        <span class="service-icon">
+                            ↻
+                        </span>
+
+                        <span class="service-title">
+                            Switch Account
+                        </span>
+
+                        <span class="service-description">
+                            Select another bank
+                        </span>
+
+                    </button>
+
+                </div>
+
+                <div id="result"></div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    SecureBank © 2026 |
+    Facial Biometric Based ATM Transaction System
+
+</footer>
+
+<script src="/js/app.js"></script>
+
+<script>
+
+    let dashboardAccounts = [];
+
+    // INITIALIZE DASHBOARD
+
+    function initializeDashboard() {
+
+        const mobileNumber =
+            sessionStorage.getItem("mobile");
+
+        if (!mobileNumber) {
+
+            window.location.replace("/index.html");
+
+            return;
+        }
+
+        const customerName =
+            sessionStorage.getItem("name") || "Customer";
+
+        document.getElementById("customerName")
+            .textContent = customerName;
+
+        document.getElementById("cardHolder")
+            .textContent = customerName.toUpperCase();
+
+        try {
+
+            dashboardAccounts = JSON.parse(
+                sessionStorage.getItem("accounts") || "[]"
+            );
+
+        } catch (error) {
+
+            dashboardAccounts = [];
+
+        }
+
+        if (!Array.isArray(dashboardAccounts)) {
+
+            dashboardAccounts = [];
+
+        }
+
+        displayBanks();
+    }
+
+
+    // BANK CARD COLORS
+
+    function getBankGradient(bankName) {
+
+        const name = bankName.toUpperCase();
+
+        if (name.includes("SBI")) {
+
+            return "linear-gradient(135deg,#168ad1,#07365e)";
+        }
+
+        if (name.includes("HDFC")) {
+
+            return "linear-gradient(135deg,#2359b0,#101e45)";
+        }
+
+        if (name.includes("ICICI")) {
+
+            return "linear-gradient(135deg,#b45309,#431407)";
+        }
+
+        if (name.includes("CANARA")) {
+
+            return "linear-gradient(135deg,#176b9e,#806017)";
+        }
+
+        if (name.includes("AXIS")) {
+
+            return "linear-gradient(135deg,#97144d,#3d0920)";
+        }
+
+        return "linear-gradient(135deg,#2057ad,#0b182d)";
+    }
+
+
+    // DISPLAY LINKED BANK ACCOUNTS
+
+    function displayBanks() {
+
+        const bankList =
+            document.getElementById("bankList");
+
+        const bankSelect =
+            document.getElementById("bank");
+
+        bankList.replaceChildren();
+
+        bankSelect.replaceChildren(
+            new Option("Select Bank", "")
+        );
+
+        if (dashboardAccounts.length === 0) {
+
+            bankList.textContent =
+                "No bank accounts linked to your mobile number.";
+
+            return;
+        }
+
+        dashboardAccounts.forEach(function(account) {
+
+            const bankName = String(account.bankName);
+
+            const lastFour = String(
+                account.accountNumber || ""
+            ).slice(-4);
+
+            bankSelect.add(
+                new Option(bankName, bankName)
+            );
+
+            const card =
+                document.createElement("button");
+
+            card.className = "bank-item";
+
+            card.style.background =
+                getBankGradient(bankName);
+
+            card.innerHTML = `
+
+                <div class="bank-top">
+
+                    <div class="bank-logo"></div>
+
+                    <span>◉</span>
+
+                </div>
+
+                <h3 class="bank-name"></h3>
+
+                <div class="bank-type">
+
+                    LINKED BANK ACCOUNT
+
+                </div>
+
+                <div class="chip">▦</div>
+
+                <div class="account-number"></div>
+
+                <div class="bank-bottom">
+
+                    <span>Select Account</span>
+
+                    <span class="card-arrow">→</span>
+
+                </div>
+
+            `;
+
+            card.querySelector(".bank-logo")
+                .textContent =
+                    bankName.substring(0, 2).toUpperCase();
+
+            card.querySelector(".bank-name")
+                .textContent = bankName;
+
+            card.querySelector(".account-number")
+                .textContent =
+                    "•••• •••• •••• " + lastFour;
+
+            card.onclick = function() {
+
+                selectBankAccount(account);
+
+            };
+
+            bankList.appendChild(card);
+
+        });
+    }
+
+
+    // SELECT BANK ACCOUNT
+
+    function selectBankAccount(account) {
+
+        document.getElementById("bank")
+            .value = account.bankName;
+
+        document.getElementById("cardBankName")
+            .textContent = account.bankName;
+
+        document.getElementById("virtualCardNumber")
+            .textContent =
+                "•••• •••• •••• " +
+                String(account.accountNumber || "").slice(-4);
+
+        document.querySelector(".virtual-card")
+            .style.background =
+                getBankGradient(account.bankName);
+
+        document.getElementById("bankSelection")
+            .classList.add("hidden");
+
+        document.getElementById("atmOptions")
+            .classList.remove("hidden");
+
+        document.getElementById("result")
+            .textContent = "";
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+    }
+
+
+    // SWITCH BANK ACCOUNT
+
+    function changeBank() {
+
+        document.getElementById("bank").value = "";
+
+        document.getElementById("atmOptions")
+            .classList.add("hidden");
+
+        document.getElementById("bankSelection")
+            .classList.remove("hidden");
+
+        document.getElementById("result")
+            .textContent = "";
+    }
+
+
+    // MINI STATEMENT
+
+    async function miniStatement() {
+
+        const mobileNumber =
+            sessionStorage.getItem("mobile");
+
+        const selectedBank =
+            document.getElementById("bank").value;
+
+        const result =
+            document.getElementById("result");
+
+        if (!selectedBank) {
+
+            result.textContent = "Please select a bank";
+
+            return;
+        }
+
+        try {
+
+            result.textContent =
+                "Loading mini statement...";
+
+            const params = new URLSearchParams({
+
+                mobile: mobileNumber,
+
+                bank: selectedBank
+
+            });
+
+            const response = await fetch(
+                "/api/history?" + params.toString()
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !Array.isArray(data)) {
+
+                throw new Error(
+                    data.message || "Unable to fetch transactions"
+                );
+            }
+
+            if (data.length === 0) {
+
+                result.textContent =
+                    "No transactions available";
+
+                return;
+            }
+
+            let output =
+                "MINI STATEMENT\n\n" +
+                "Bank: " + selectedBank + "\n\n";
+
+            data.slice(0, 5).forEach(function(t) {
+
+                output +=
+                    "Date: " + t.transactionTime + "\n" +
+                    "Type: " + t.type + "\n" +
+                    "Amount: ₹" + t.amount + "\n" +
+                    "-----------------------------\n";
+
+            });
+
+            result.textContent = output;
+
+        } catch (error) {
+
+            result.textContent = error.message;
+
+        }
+    }
+
+
+    // LOGOUT
+
+    function logoutAtm() {
+
+        if (confirm("Do you want to logout?")) {
+
+            sessionStorage.clear();
+
+            window.location.replace("/index.html");
+
+        }
+    }
+
+
+    // NEW SET PIN FUNCTION
+
+    function openSetPin() {
+
+        const bank =
+            document.getElementById("bank").value;
+
+        if (!bank) {
+
+            document.getElementById("result")
+                .textContent = "Please select your bank";
+
+            return;
+        }
+
+        sessionStorage.setItem("pinResetBank", bank);
+
+        window.location.href = "/set-pin.html";
+    }
+
+
+    // START DASHBOARD
+
+    initializeDashboard();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Money Transfer - Cardless ATM</title>
+
+    <link rel="stylesheet" href="/css/transfer.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        CARDLESS ATM
+
+    </div>
+
+    <div class="container">
+
+        <div class="transfer-card">
+
+            <div class="transfer-icon">
+
+                &#8644;
+
+            </div>
+
+            <h1>Money Transfer</h1>
+
+            <p class="subtitle">
+
+                Transfer money to another bank account
+
+            </p>
+
+            <!-- Sender Bank Details -->
+
+            <div class="sender-bank">
+
+                <p>From Bank Account</p>
+
+                <h3 id="senderBank"></h3>
+
+            </div>
+
+            <!-- Money Transfer Form -->
+
+            <form id="transferForm">
+
+                <label for="receiverMobile">
+
+                    Receiver Mobile Number
+
+                </label>
+
+                <input
+                    type="tel"
+                    id="receiverMobile"
+                    placeholder="Enter 10-digit mobile number"
+                    inputmode="numeric"
+                    maxlength="10"
+                    pattern="[6-9][0-9]{9}"
+                    required
+                >
+
+                <label for="receiverBank">
+
+                    Receiver Bank Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="receiverBank"
+                    placeholder="Enter receiver bank name"
+                    required
+                >
+
+                <label for="amount">
+
+                    Transfer Amount (₹)
+
+                </label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter transfer amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <!-- Quick Amount Buttons -->
+
+                <div class="quick-amounts">
+
+                    <button type="button"
+                            data-amount="500">
+                        ₹500
+                    </button>
+
+                    <button type="button"
+                            data-amount="1000">
+                        ₹1,000
+                    </button>
+
+                    <button type="button"
+                            data-amount="2000">
+                        ₹2,000
+                    </button>
+
+                    <button type="button"
+                            data-amount="5000">
+                        ₹5,000
+                    </button>
+
+                    <button type="button"
+                            data-amount="10000">
+                        ₹10,000
+                    </button>
+
+                    <button type="button"
+                            data-amount="20000">
+                        ₹20,000
+                    </button>
+
+                </div>
+
+                <button type="submit"
+                        class="transfer-btn"
+                        id="transferButton">
+
+                    Transfer Money
+
+                </button>
+
+            </form>
+
+            <!-- Transfer Confirmation -->
+
+            <dialog id="confirmDialog">
+
+                <h2>Confirm Money Transfer</h2>
+
+                <p>Receiver Mobile Number</p>
+
+                <h3 id="confirmMobile"></h3>
+
+                <p>Receiver Bank</p>
+
+                <h3 id="confirmBank"></h3>
+
+                <p>Transfer Amount</p>
+
+                <h2 id="confirmAmount"></h2>
+
+                <button type="button"
+                        class="confirm-btn"
+                        id="confirmButton">
+
+                    Confirm Transfer
+
+                </button>
+
+                <button type="button"
+                        class="cancel-btn"
+                        id="cancelButton">
+
+                    Cancel
+
+                </button>
+
+            </dialog>
+
+            <!-- Transaction Result -->
+
+            <p id="result" role="status"></p>
+
+            <!-- Back Button -->
+
+            <button type="button"
+                    class="back-btn"
+                    id="backButton">
+
+                &#8592; Back to ATM Dashboard
+
+            </button>
+
+            <p class="footer">
+
+                Thank you for using Cardless ATM
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="/js/transfer.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #172554
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+.pin-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.pin-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 35px;
+    background: #111c30;
+    border: 1px solid #334155;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    height: 48px;
+    padding: 12px 15px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px
+        rgba(59, 130, 246, 0.15);
+}
+
+input[readonly] {
+    background: #1e293b;
+    color: #93c5fd;
+    cursor: not-allowed;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #60a5fa;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px
+        rgba(37, 99, 235, 0.3);
+}
+
+button:disabled {
+    background: #475569;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+#message {
+    color: #f87171;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.back-link:hover {
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+.otp-input {
+    height: 65px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 10px;
+}
+
+.success-card {
+    text-align: center;
+}
+
+.success-card p {
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    background: rgba(34, 197, 94, 0.15);
+    border: 2px solid #22c55e;
+    border-radius: 50%;
+    color: #22c55e;
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+
+    .pin-container {
+        padding: 15px;
+    }
+
+    .pin-card {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    input {
+        font-size: 14px;
+    }
+
+    .otp-input {
+        font-size: 25px;
+        letter-spacing: 8px;
+    }
+}
